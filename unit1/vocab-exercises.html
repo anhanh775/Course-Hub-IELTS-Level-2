@@ -47,7 +47,20 @@ input.ib{display:inline-block;margin:0 3px;padding:2px 6px;border:0;border-botto
 .gi{display:inline-flex;vertical-align:middle;align-items:center;min-width:150px;min-height:36px;padding:2px;margin:2px 4px}.gi:empty::before{content:"…";color:var(--mu);padding:0 10px}.gi .gc{margin:0}.gi.gok{border:2px solid var(--ok);background:var(--okb)}.gi.gno{border:2px solid var(--no);background:var(--nob)}.gpw{display:flex;flex-wrap:wrap;gap:6px}.gpw .gc{margin:0;padding:5px 9px}.gstk{position:sticky;top:calc(env(safe-area-inset-top,0px) + 56px);z-index:4;max-height:38vh;overflow:auto}
 .vn{color:var(--pr);font-weight:700;margin-right:4px}
 textarea{width:100%;margin-top:8px;padding:8px;border:1px solid var(--bd);border-radius:3px;font:inherit;background:var(--bg);color:var(--tx)}.ph{color:var(--mu)}
-.cols2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cols2 .gc{font-size:.88rem;padding:5px 7px}.wo{min-height:44px;display:flex;flex-wrap:wrap;gap:6px;padding:6px;border:2px dashed var(--bd);border-radius:6px;margin:6px 0}.wp{display:flex;flex-wrap:wrap;gap:6px}.wc{padding:5px 11px;border:1px solid var(--bd);border-radius:14px;background:var(--card);cursor:pointer;user-select:none}.gc.cok{border-color:var(--ok);background:var(--okb)}.gc.cno{border-color:var(--no);background:var(--nob)}</style></head><body><main>
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cols2 .gc{font-size:.88rem;padding:5px 7px}.wo{min-height:44px;display:flex;flex-wrap:wrap;gap:6px;padding:6px;border:2px dashed var(--bd);border-radius:6px;margin:6px 0}.wp{display:flex;flex-wrap:wrap;gap:6px}.wc{padding:5px 11px;border:1px solid var(--bd);border-radius:14px;background:var(--card);cursor:pointer;user-select:none}.gc.cok{border-color:var(--ok);background:var(--okb)}.gc.cno{border-color:var(--no);background:var(--nob)}
+/* ===== Đánh dấu bài tập theo skill ===== */
+:root{--c-lr:#1d5fd1;--c-lr-t:#fff;--c-rv:#177a4a;--c-rv-t:#fff;--c-sp:#c2410c;--c-sp-t:#fff;--c-wr:#7c3aed;--c-wr-t:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--c-lr:#7aa7ff;--c-lr-t:#0b1020;--c-rv:#4cd6a0;--c-rv-t:#0b1020;--c-sp:#ffa05c;--c-sp-t:#1a0e05;--c-wr:#bfa4ff;--c-wr-t:#140b2a}}
+:root[data-theme="dark"]{--c-lr:#7aa7ff;--c-lr-t:#0b1020;--c-rv:#4cd6a0;--c-rv-t:#0b1020;--c-sp:#ffa05c;--c-sp-t:#1a0e05;--c-wr:#bfa4ff;--c-wr-t:#140b2a}
+.sk-lr{--c:var(--c-lr);--ct:var(--c-lr-t)}.sk-rv{--c:var(--c-rv);--ct:var(--c-rv-t)}.sk-sp{--c:var(--c-sp);--ct:var(--c-sp-t)}.sk-wr{--c:var(--c-wr);--ct:var(--c-wr-t)}
+nav button.sk{border-top:4px solid var(--c)}
+nav button.sk.on{background:var(--c);border-color:var(--c);color:var(--ct)}
+#leg{display:flex;flex-wrap:wrap;gap:6px 16px;margin:0 0 8px;font-size:.86rem;color:var(--tx)}
+#leg[hidden]{display:none}
+#leg span{display:inline-flex;align-items:center;gap:6px}
+#leg i{width:12px;height:12px;border-radius:3px;background:var(--c);flex:none}
+.skb{display:flex;align-items:center;gap:8px;margin:0 0 10px;padding:8px 12px;border:1px solid var(--c);border-left:6px solid var(--c);border-radius:4px;background:var(--card);font-weight:600;font-size:.93rem;color:var(--tx)}
+</style></head><body><main>
 <h1>IELTS Level 2 (6.0–6.5+) – Unit 1: Education &amp; Work</h1>
 <p class="sub">Học từ ở tab “Từ vựng”, rồi làm bài ở tab “Bài tập”. Bấm “Nộp bài” để chấm và xem đáp án ngay.</p>
 <nav id="nav"></nav><div id="ex"></div>
@@ -96,4 +109,21 @@ E.forEach((e,i)=>{const b=document.createElement("button");b.textContent=e.t;b.o
 const grp=document.createElement("div");grp.className="seg";grp.innerHTML='<button data-g="v">📖 Từ vựng</button><button data-g="e">✍️ Bài tập</button>';nav.parentNode.insertBefore(grp,nav);
 function G(g){[...grp.children].forEach(b=>b.classList.toggle("on",b.dataset.g==g));[...nav.children].forEach((b,i)=>b.style.display=((E[i].k=="v")==(g=="v"))?"":"none");show(g=="v"?0:V.length)}
 [...grp.children].forEach(b=>b.onclick=()=>G(b.dataset.g));G("v");
-</script></body></html>
+</script><script>
+(function(){
+const GR={lr:"Preteach vocab cho Listening/Reading",rv:"Revise vocab",sp:"Chuẩn bị cho Speaking",wr:"Writing"};
+const X={1:["lr","Preteach vocab cho Listening/Reading"],2:["lr","Preteach vocab cho Listening/Reading"],
+3:["rv","Revise vocab"],4:["rv","Revise vocab (nâng cao)"],
+5:["sp","Chuẩn bị cho Speaking P1"],6:["sp","Chuẩn bị cho Speaking P1"],7:["sp","Chuẩn bị cho Speaking P2"],
+8:["wr","Từ quan trọng cho template Writing"],9:["wr","Brainstorm cho Writing"],10:["wr","Upgrade simple vocabs"]};
+const num=e=>{const m=/^Ex(\d+)/.exec(e.t||"");return m?+m[1]:0};
+E.forEach((e,i)=>{const x=X[num(e)];if(x){const b=nav.children[i];b.classList.add("sk","sk-"+x[0]);b.title=x[1]}});
+const leg=document.createElement("div");leg.id="leg";leg.hidden=true;
+leg.innerHTML=[["lr","Ex 1–2: Preteach vocab cho Listening/Reading"],["rv","Ex 3–4: Revise vocab (Ex 4 nâng cao)"],["sp","Ex 5–6: Speaking P1 · Ex 7: Speaking P2"],["wr","Ex 8: Từ quan trọng cho template · Ex 9: Brainstorm · Ex 10: Upgrade simple vocabs"]]
+ .map(r=>`<span class="sk-${r[0]}"><i></i>${r[1]}</span>`).join("");
+nav.parentNode.insertBefore(leg,nav);
+const _show=show;show=function(n){_show(n);const x=X[num(E[n])];if(x){const d=document.createElement("div");d.className="skb sk-"+x[0];d.textContent=x[1];box.insertBefore(d,box.firstChild)}};
+const _G=G;G=function(g){leg.hidden=g!=="e";_G(g)};
+})();
+</script>
+</body></html>
