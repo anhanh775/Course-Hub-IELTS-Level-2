@@ -9,6 +9,7 @@
 
 ## Đã có nội dung
 - Unit 1 → Từ vựng & bài tập ở nhà → "làm online"
+- Unit 2 → Working File → `unit2/working-file.html`
 
 Các mục còn lại đang hiển thị "sắp cập nhật".
 

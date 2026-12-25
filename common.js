@@ -125,11 +125,16 @@ function wkCard(u){
   const W=WKEY[u.n]; if(!W) return "";
   return `<div class="card" id="wkey"><h3>Đáp án Writing</h3><p class="desc">Bấm vào từng bài để xem đáp án. Chữ màu đỏ là đáp án.</p>${W.map(t=>`<details class="wk"><summary>${esc(t.t)}</summary><div class="wkb">${t.prompt?`<div class="swq">${esc(t.prompt)}</div>`:""}${t.img?`<img class="wkimg" src="${esc(t.img)}" alt="${esc(t.alt||t.t)}" loading="lazy">`:""}${(t.blocks||[]).map(wkBlock).join("")}</div></details>`).join("")}</div>`;
 }
+/* Working File: chỉ hiện ở unit có khai báo "working" trong window.UNIT */
+function workingCard(n){
+  const w=(window.UNIT||{}).working; if(!w||window.UNIT.n!==n) return "";
+  return `<div class="card wf"><div><h3>📝 Working File</h3><p class="desc">${esc(w.d||"")}</p></div><a class="btn" href="${esc(w.u)}" target="_blank" rel="noopener">Mở Working File →</a></div>`;
+}
 function renderUnit(n){
   const u = UNITS[n-1];
   $("main").innerHTML = `<div class="card"><h2>Unit ${u.n}: ${esc(u.name)}</h2>${tags(u)}</div>` +
     SECTIONS.map(s=>`<div class="card${s.mark?" mark":""}"><h3>${s.t}</h3><p class="desc">${s.d}</p>
-      ${s.groups?groupsHtml(u):""}${s.k==="writing"&&WRITING[u.n]?writingHtml(u):""}${s.player?playersHtml(u):""}${s.keys?keysHtml(u):""}<div class="list">${(s.groups||(s.k==="writing"&&WRITING[u.n]))?"":((ITEMS[u.n]||{})[s.k]||s.items).map((it,i)=>{const h=url(u.n,s.k,i,it.u);return `<span class="item">${itemHtml(it,h)}</span>`}).join("")}</div></div>`).join("") + sampleCard(u) + wkCard(u);
+      ${s.groups?groupsHtml(u):""}${s.k==="writing"&&WRITING[u.n]?writingHtml(u):""}${s.player?playersHtml(u):""}${s.keys?keysHtml(u):""}<div class="list">${(s.groups||(s.k==="writing"&&WRITING[u.n]))?"":((ITEMS[u.n]||{})[s.k]||s.items).map((it,i)=>{const h=url(u.n,s.k,i,it.u);return `<span class="item">${itemHtml(it,h)}</span>`}).join("")}</div></div>`+(s.k==="coursebook"?workingCard(u.n):"")).join("") + sampleCard(u) + wkCard(u);
 }
 let TEACHER=false, CUR=0;
 function playersHtml(u){
