@@ -185,10 +185,12 @@ const S=[["Part 1",[
 const $=(t,h,c)=>{const e=document.createElement(t);if(h!=null)e.innerHTML=h;if(c)e.className=c;return e};
 const mix=a=>[...a].sort(()=>Math.random()-.5);
 const store={get(k){try{return localStorage.getItem(k)||""}catch(e){return""}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+// same order on every load: shuffle seeded by the exercise content
+const fix=a=>{let h=0;for(const c of a.join())h=(h*31+c.charCodeAt(0))>>>0;const r=[...a];for(let i=r.length-1;i>0;i--){h=(Math.imul(h,1664525)+1013904223)>>>0;const j=Math.floor(h/4294967296*(i+1));[r[i],r[j]]=[r[j],r[i]]}return r};
 function exercise(title,items,bank){
 const b=$("div",`<h3>${title}</h3>`,"box");
 const wb=$("div","<small>Word bank (tap a word for its meaning)</small>","bank");mix(bank).forEach(w=>{const k=$("span",w,"chip g");k.tabIndex=0;wb.append(k)});b.append(wb);
-mix(items).forEach(([q,a],i)=>{const p=$("div",null,"q"),s=$("select");s.dataset.a=a;s.setAttribute("aria-label","Answer "+(i+1));s.add(new Option("Choose…",""));mix(bank).forEach(w=>s.add(new Option(w)));const x=q.split("___");p.append(`${i+1}. ${x[0]}`,s,x[1]||"");b.append(p)});
+fix(items).forEach(([q,a],i)=>{const p=$("div",null,"q"),s=$("select");s.dataset.a=a;s.setAttribute("aria-label","Answer "+(i+1));s.add(new Option("Choose…",""));mix(bank).forEach(w=>s.add(new Option(w)));const x=q.split("___");p.append(`${i+1}. ${x[0]}`,s,x[1]||"");b.append(p)});
 const c=$("button","Check answers"),r=$("button","Try again"),o=$("span",null,"score");
 c.onclick=()=>{let n=0,l=b.querySelectorAll("select");l.forEach(s=>{const y=s.value===s.dataset.a;n+=y;s.className=y?"right":"wrong"});o.textContent=`${n} / ${l.length} correct`};
 r.onclick=()=>{b.querySelectorAll("select").forEach(s=>{s.value="";s.className=""});o.textContent=""};
